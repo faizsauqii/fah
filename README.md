@@ -217,6 +217,13 @@ rahasia mitra di APK karena kedua API mitra tidak memakai API key.
 Jika ada perubahan endpoint atau kendala, kedua pihak saling mengabari lewat chat sebelum mengubah
 kontrak. Data kedua mitra adalah data contoh, dan sumbernya selalu ditampilkan di aplikasi.
 
+### API publik
+
+| Layanan | Endpoint | Dipakai di |
+|---|---|---|
+| OpenStreetMap Nominatim | `GET https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=id&q=` | Tambah Lokasi: cari nama tempat, koordinat terisi otomatis. Tanpa API key; dipanggil hanya saat tombol Cari ditekan, maks. 1 permintaan/detik, hasil di-cache 10 menit, dengan atribusi "© OpenStreetMap contributors" |
+| Open-Meteo (Air Quality + Forecast) | dipanggil core-service | dasar penilaian risiko per jam |
+
 ## Menjalankan di laptop
 
 Butuh Docker (dengan plugin compose).

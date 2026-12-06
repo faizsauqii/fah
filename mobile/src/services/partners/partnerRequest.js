@@ -26,7 +26,7 @@ function codeFromStatus(status) {
   return "BAD_RESPONSE";
 }
 
-export async function partnerRequest(partner, url, { method = "GET", body, timeoutMs = PARTNER_TIMEOUT_MS, fetchImpl = fetch } = {}) {
+export async function partnerRequest(partner, url, { method = "GET", body, headers = {}, timeoutMs = PARTNER_TIMEOUT_MS, fetchImpl = fetch } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
@@ -37,6 +37,7 @@ export async function partnerRequest(partner, url, { method = "GET", body, timeo
       headers: {
         Accept: "application/json",
         ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
+        ...headers,
       },
       body: body !== undefined ? JSON.stringify(body) : undefined,
       signal: controller.signal,

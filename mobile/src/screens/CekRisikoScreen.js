@@ -109,10 +109,11 @@ export default function CekRisikoScreen() {
             </View>
 
             <View style={styles.card}>
-              <Text style={styles.cardLabel}>Jam hijau hari ini</Text>
+              <Text style={styles.cardLabel}>Jam hijau terbaik (24 jam ke depan)</Text>
               {risk.greenWindow ? (
                 <Text style={styles.green}>
                   {clockFromIso(risk.greenWindow.start)} – {clockFromIso(risk.greenWindow.end)}
+                  {risk.greenWindow.start.slice(0, 10) !== String(risk.generatedAt).slice(0, 10) ? " (besok)" : ""}
                 </Text>
               ) : (
                 <Text style={styles.muted}>Tidak ada jam hijau dalam 24 jam ke depan untuk profil ini.</Text>

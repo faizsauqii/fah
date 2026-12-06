@@ -15,11 +15,13 @@ export function partnerMessage(partner, code) {
   if (code === "RATE_LIMITED") return `Data ${partner} tidak tersedia sementara: terlalu banyak permintaan. Coba lagi sebentar lagi.`;
   if (code === "NETWORK_ERROR") return `Data ${partner} tidak tersedia: server mereka tidak dapat dihubungi.`;
   if (code === "UNAVAILABLE") return `Data ${partner} tidak tersedia: server mereka sedang tidak aktif.`;
+  if (code === "INVALID_REQUEST") return `${partner} menolak permintaan ini. Periksa kembali isian lalu coba lagi.`;
   return `Data ${partner} tidak tersedia: respons server mereka tidak dikenali.`;
 }
 
 function codeFromStatus(status) {
   if (status === 429) return "RATE_LIMITED";
+  if (status === 400 || status === 422) return "INVALID_REQUEST";
   if (status >= 500) return "UNAVAILABLE";
   return "BAD_RESPONSE";
 }

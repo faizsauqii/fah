@@ -11,6 +11,7 @@ import CekRisikoScreen from "../screens/CekRisikoScreen";
 import LokasiScreen from "../screens/LokasiScreen";
 import TambahLokasiScreen from "../screens/TambahLokasiScreen";
 import RencanaScreen from "../screens/RencanaScreen";
+import MakanSiangScreen from "../screens/MakanSiangScreen";
 import TambahRencanaScreen from "../screens/TambahRencanaScreen";
 import DetailRencanaScreen from "../screens/DetailRencanaScreen";
 import ProfilScreen from "../screens/ProfilScreen";
@@ -23,6 +24,7 @@ const TAB_ICONS = {
   CekRisiko: "leaf",
   Lokasi: "location",
   Rencana: "calendar",
+  MakanSiang: "restaurant",
   Profil: "person",
 };
 
@@ -39,6 +41,7 @@ function MainTabs() {
       <Tab.Screen name="CekRisiko" component={CekRisikoScreen} options={{ title: "Cek Risiko" }} />
       <Tab.Screen name="Lokasi" component={LokasiScreen} />
       <Tab.Screen name="Rencana" component={RencanaScreen} />
+      <Tab.Screen name="MakanSiang" component={MakanSiangScreen} options={{ title: "Makan" }} />
       <Tab.Screen name="Profil" component={ProfilScreen} />
     </Tab.Navigator>
   );

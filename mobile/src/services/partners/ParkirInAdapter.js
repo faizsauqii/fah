@@ -1,7 +1,7 @@
 import { partnerRequest, PartnerError } from "./partnerRequest";
 
 export const PARKIRIN_NAME = "ParkirIn";
-export const PARKIRIN_URL = (process.env.EXPO_PUBLIC_PARKIRIN_URL || "https://sebatskuy.site/api").replace(/\/+$/, "");
+export const PARKIRIN_URL = (process.env.EXPO_PUBLIC_PARKIRIN_URL || "https://sebatskuy.stei.site/api").replace(/\/+$/, "");
 export const PARKIRIN_CACHE_MS = 60000;
 const WALK_KM_PER_HOUR = 4.5;
 

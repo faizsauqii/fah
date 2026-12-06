@@ -205,13 +205,13 @@ rahasia mitra di APK karena kedua API mitra tidak memakai API key.
 
 | | ParkirIn (kelompok Sebatskuy) | Dine-N-Dash (kelompok TandaiHadir) |
 |---|---|---|
-| Base URL | `https://sebatskuy.site/api` | `https://tandaihadir.stei.site/api` |
+| Base URL | `https://sebatskuy.stei.site/api` | `https://tandaihadir.stei.site/api` |
 | **Kami memakai** | `GET /public/availability?near=lat,lng&radiusKm=1` | `GET /mobility/locations`, `POST /meal-planning/recommendations` |
 | Dipakai di | Detail Rencana: "Parkir terdekat". Jika rencana mengandung jam KUNING/MERAH, disarankan zona dengan jalan kaki terpendek yang masih ada slot; jika semua HIJAU, zona dengan tarif termurah | Tab "Makan" (Makan Siang Aman): tiap warung diberi tingkat risiko perjalanan pergi-pulang dari `GET /api/risk` sesuai profil kesehatan, beserta penyebab dan saran |
 | Autentikasi | tidak perlu | tidak perlu |
-| Batas dan cache | 10 request/detik per IP; kami cache 60 detik, satu request per layar | lokasi di-cache 5 menit |
+| Batas dan cache | 30 request/menit per IP tanpa key (120/menit dengan `X-API-Key`); kami cache 60 detik, satu request per layar, tanpa key | lokasi di-cache 5 menit |
 | **Mereka memakai JamHijau** | `GET /api/risk` untuk kartu kualitas udara di Detail Zona (ISPU, UV, suhu); `GET /api/public/green-hours` juga tersedia untuk layar Info Kota | — |
-| Dicatat di README mitra | ya, README ParkirIn bagian 9 "Kesepakatan tertulis" | menunggu |
+| Dicatat di README mitra | ya, README ParkirIn bagian 9 "Kesepakatan tertulis" (dokumentasi: `https://sebatskuy.stei.site/api/docs`) | menunggu |
 | Kontak | Muhammad Ghiffary Alfathan, Muhammad Arkan Dhaifullah | pemilik repo `danyaSoe/dine-n-dash` |
 
 Jika ada perubahan endpoint atau kendala, kedua pihak saling mengabari lewat chat sebelum mengubah

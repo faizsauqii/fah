@@ -46,7 +46,7 @@ describe("ParkirInAdapter.getNearbyParking", () => {
       }),
     );
     const res = await getNearbyParking(ITB, { fetchImpl });
-    expect(fetchImpl.mock.calls[0][0]).toBe("https://sebatskuy.site/api/public/availability?near=-6.8915,107.6107&radiusKm=1");
+    expect(fetchImpl.mock.calls[0][0]).toBe("https://sebatskuy.stei.site/api/public/availability?near=-6.8915,107.6107&radiusKm=1");
     expect(res.source).toBe("ParkirIn");
     expect(res.zones.map((z) => z.id)).toEqual(["Z-ITB", "Z-DAGO"]);
     expect(res.zones[0]).toEqual({

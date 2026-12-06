@@ -84,3 +84,26 @@ export function validatePlan(values) {
   }
   return errors;
 }
+
+export function validateMeal(values) {
+  const errors = {};
+  if (!values.origin) errors.origin = "Pilih lokasi asal";
+  if (!values.destination) errors.destination = "Pilih lokasi kelas";
+  else if (values.destination === values.origin) errors.destination = "Lokasi kelas harus berbeda dari asal";
+
+  const readyOk = TIME_RE.test(values.ready);
+  const classOk = TIME_RE.test(values.classStart);
+  if (!readyOk) errors.ready = "Jam harus berformat HH:MM";
+  if (!classOk) errors.classStart = "Jam harus berformat HH:MM";
+  if (readyOk && classOk && values.classStart <= values.ready) {
+    errors.classStart = "Jam kelas harus setelah jam berangkat (di hari yang sama)";
+  }
+
+  const buffer = Number(values.buffer);
+  if (!/^\d+$/.test(String(values.buffer)) || buffer > 60) errors.buffer = "Isi 0–60 menit";
+  if (values.mode === "dine_in") {
+    const meal = Number(values.meal);
+    if (!/^\d+$/.test(String(values.meal)) || meal < 1 || meal > 120) errors.meal = "Isi 1–120 menit";
+  }
+  return errors;
+}

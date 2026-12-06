@@ -2,6 +2,7 @@ import { useState } from "react";
 import { View, Text, ScrollView, KeyboardAvoidingView, Platform, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { StatusBar } from "expo-status-bar";
 import CustomInput from "../components/CustomInput";
 import Button from "../components/Button";
 import useForm from "../hooks/useForm";
@@ -38,6 +39,7 @@ export default function LoginScreen({ navigation }) {
 
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+      <StatusBar style="dark" />
       <ScrollView
         contentContainerStyle={[styles.content, { paddingTop: insets.top + 32 }]}
         keyboardShouldPersistTaps="handled"

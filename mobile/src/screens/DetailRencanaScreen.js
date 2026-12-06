@@ -4,9 +4,11 @@ import HeaderBar from "../components/HeaderBar";
 import StateView from "../components/StateView";
 import RiskBadge from "../components/RiskBadge";
 import Button from "../components/Button";
+import NearbyParking from "../components/NearbyParking";
 import useApiData from "../hooks/useApiData";
 import { useAuth } from "../context/AuthContext";
 import * as Api from "../services/ApiService";
+import { worstLevel } from "../services/partners/ParkirInAdapter";
 import { clockFromIso, dateFromIso } from "../utils/time";
 import { COLORS } from "../theme/colors";
 
@@ -69,6 +71,9 @@ export default function DetailRencanaScreen({ route, navigation }) {
             ))}
           </View>
         )}
+
+        <Text style={styles.label}>Parkir terdekat</Text>
+        <NearbyParking token={token} locationId={plan.locationId} level={worstLevel(data?.hours)} />
 
         <View style={styles.gap} />
         <Button title="Hapus Rencana" variant="danger" onPress={hapus} loading={deleting} />

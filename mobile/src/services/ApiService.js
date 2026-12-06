@@ -39,6 +39,7 @@ function codeFromStatus(status) {
 }
 
 export function friendlyMessage(err) {
+  if (err?.name === "PartnerError") return err.message;
   if (err instanceof ApiError) {
     if (FRIENDLY[err.code] && !["UNAUTHENTICATED", "VALIDATION_ERROR", "CONFLICT", "NOT_FOUND", "FORBIDDEN"].includes(err.code)) {
       return FRIENDLY[err.code];

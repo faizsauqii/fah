@@ -11,7 +11,7 @@ info:
     **Autentikasi**
     - Pengguna aplikasi: `Authorization: Bearer <accessToken>` dari `POST /auth/login` atau `POST /auth/register`.
     - Kelompok lain (server ke server): header `X-API-Key: jh_...`. Minta key ke kelompok fah.
-    - `GET /risk` dan `GET /profiles` boleh tanpa autentikasi (rate limit lebih ketat).
+    - `GET /risk`, `GET /public/green-hours`, dan `GET /profiles` boleh tanpa autentikasi (rate limit lebih ketat).
     - Jika `Authorization` dan `X-API-Key` dikirim bersamaan, yang dipakai JWT.
 
     **Batas pemanggilan (gateway Nginx)**: tanpa key 30 permintaan/menit per IP (burst 10);
@@ -315,6 +315,49 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/RiskResponse' }
+        '400':
+          description: '`VALIDATION_ERROR`. `details[].issue`: `required`, `invalid_format`, `out_of_range`, `invalid_value`.'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+
+  /public/green-hours:
+    get:
+      tags: [Penilaian Risiko]
+      summary: Ringkasan jam hijau 24 jam untuk satu titik (untuk kelompok lain)
+      description: |
+        Versi ringkas `GET /risk` untuk ditampilkan apa adanya oleh aplikasi kelompok lain
+        (mis. layar Info Kota ParkirIn). Penilaian dan cache sama persis dengan `GET /risk`.
+        Daftar jam ada di field `data`, urut dari jam sekarang; setiap item memuat `name`
+        (jam lokal), `level`, `advice`, dan `time`.
+      security:
+        - {}
+        - ApiKeyAuth: []
+      parameters:
+        - name: lat
+          in: query
+          required: true
+          schema: { type: number, minimum: -90, maximum: 90, example: -6.8915 }
+        - name: lon
+          in: query
+          required: true
+          schema: { type: number, minimum: -180, maximum: 180, example: 107.6107 }
+        - name: profile
+          in: query
+          required: false
+          schema: { $ref: '#/components/schemas/ProfileValue' }
+      responses:
+        '200':
+          description: Ringkasan jam hijau.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GreenHoursResponse' }
         '400':
           description: '`VALIDATION_ERROR`. `details[].issue`: `required`, `invalid_format`, `out_of_range`, `invalid_value`.'
           content:
@@ -713,6 +756,31 @@ components:
         basis:
           type: array
           items: { type: string }
+        source: { type: string }
+    GreenHour:
+      type: object
+      properties:
+        name: { type: string, example: 15.00 WIB }
+        level: { $ref: '#/components/schemas/Level' }
+        advice:
+          type: string
+          enum:
+            - Aman untuk aktivitas luar ruang
+            - Kurangi aktivitas berat di luar ruang
+            - Hindari aktivitas di luar ruang
+            - Data belum tersedia
+        time: { type: string, format: date-time, example: '2026-12-06T15:00:00+07:00' }
+    GreenHoursResponse:
+      type: object
+      properties:
+        location: { $ref: '#/components/schemas/RiskLocation' }
+        profile: { $ref: '#/components/schemas/ProfileValue' }
+        generatedAt: { type: string, format: date-time }
+        summary: { type: string, example: Jam hijau 15.00 WIB - 19.00 WIB }
+        greenWindow: { $ref: '#/components/schemas/TimeWindow' }
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/GreenHour' }
         source: { type: string }
     HealthProfile:
       type: object

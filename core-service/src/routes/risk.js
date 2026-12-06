@@ -21,6 +21,23 @@ function parseCoordinate(raw, field, min, max, details) {
   return value;
 }
 
+export function parseRiskQuery(query) {
+  const details = [];
+  const lat = parseCoordinate(query.lat, 'lat', -90, 90, details);
+  const lon = parseCoordinate(query.lon, 'lon', -180, 180, details);
+  const profile = query.profile ?? 'umum';
+  if (typeof profile !== 'string' || !PROFILE_VALUES.includes(profile)) {
+    details.push({ field: 'profile', issue: 'invalid_value' });
+  }
+  if (details.length) {
+    throw errors.validation(
+      `Parameter tidak valid. lat -90..90, lon -180..180, profile salah satu dari: ${PROFILE_VALUES.join(', ')}.`,
+      details,
+    );
+  }
+  return { lat, lon, profile };
+}
+
 export function riskRouter({ riskService }) {
   const router = Router();
 
@@ -29,21 +46,7 @@ export function riskRouter({ riskService }) {
   });
 
   router.get('/api/risk', async (req, res) => {
-    const details = [];
-    const lat = parseCoordinate(req.query.lat, 'lat', -90, 90, details);
-    const lon = parseCoordinate(req.query.lon, 'lon', -180, 180, details);
-    const profile = req.query.profile ?? 'umum';
-    if (typeof profile !== 'string' || !PROFILE_VALUES.includes(profile)) {
-      details.push({ field: 'profile', issue: 'invalid_value' });
-    }
-    if (details.length) {
-      throw errors.validation(
-        `Parameter tidak valid. lat -90..90, lon -180..180, profile salah satu dari: ${PROFILE_VALUES.join(', ')}.`,
-        details,
-      );
-    }
-
-    res.json(await riskService.assess({ lat, lon, profile }));
+    res.json(await riskService.assess(parseRiskQuery(req.query)));
   });
 
   return router;

@@ -1,6 +1,7 @@
 import express from 'express';
 import { healthRouter } from './routes/health.js';
 import { riskRouter } from './routes/risk.js';
+import { publicRouter } from './routes/public.js';
 import { meRouter } from './routes/me.js';
 import { docsRouter } from './routes/docs.js';
 import { errorHandler, notFoundHandler } from './errors.js';
@@ -44,6 +45,7 @@ export function createApp({ config, db, openMeteo, authClient, now = () => Date.
   app.use(docsRouter());
   app.use('/api', authenticate({ jwt: config.jwt, authClient: apiKeyClient }));
   app.use(riskRouter({ riskService }));
+  app.use(publicRouter({ riskService }));
   app.use(meRouter({ store: createMeStore({ db, now }), riskService }));
 
   app.use(notFoundHandler);

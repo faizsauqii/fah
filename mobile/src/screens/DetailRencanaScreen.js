@@ -5,6 +5,8 @@ import StateView from "../components/StateView";
 import RiskBadge from "../components/RiskBadge";
 import Button from "../components/Button";
 import NearbyParking from "../components/NearbyParking";
+import ReminderToggle from "../components/ReminderToggle";
+import { cancelReminder } from "../services/reminders";
 import useApiData from "../hooks/useApiData";
 import { useAuth } from "../context/AuthContext";
 import * as Api from "../services/ApiService";
@@ -28,6 +30,7 @@ export default function DetailRencanaScreen({ route, navigation }) {
           setDeleting(true);
           try {
             await Api.deletePlan(token, plan.id);
+            await cancelReminder(plan.id).catch(() => {});
             navigation.goBack();
           } catch (e) {
             setDeleting(false);
@@ -71,6 +74,15 @@ export default function DetailRencanaScreen({ route, navigation }) {
             ))}
           </View>
         )}
+
+        {!loading && !error ? (
+          <>
+            <Text style={styles.label}>Pengingat</Text>
+            <View style={styles.card}>
+              <ReminderToggle plan={plan} recommendation={data?.recommendation ?? null} />
+            </View>
+          </>
+        ) : null}
 
         <Text style={styles.label}>Parkir terdekat</Text>
         <NearbyParking token={token} locationId={plan.locationId} level={worstLevel(data?.hours)} />

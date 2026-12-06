@@ -29,7 +29,16 @@
           "locationWhenInUsePermission": "JamHijau memakai lokasimu untuk menilai risiko kondisi udara dan UV di sekitarmu."
         }
       ],
-      "expo-asset"
-    ]
+      "expo-asset",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "backgroundColor": "#1B7A43"
+        }
+      ]
+    ],
+    "description": "JamHijau: kapan aman beraktivitas di luar ruangan."
   }
 }

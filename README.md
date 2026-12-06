@@ -78,6 +78,7 @@ Semua path relatif terhadap base URL `https://fah.stei.site/api`.
 | DELETE | `/auth/api-keys/{id}` | JWT admin | cabut API key |
 | GET | `/profiles` | publik, JWT, API key | lima profil kesehatan |
 | GET | `/risk?lat=&lon=&profile=` | publik, JWT, API key | prakiraan 24 jam + jam hijau |
+| GET | `/public/green-hours?lat=&lon=&profile=` | publik | daftar jam ringkas (`name`, `level`, `advice`) untuk mitra |
 | GET, PUT | `/me/health-profile` | JWT | profil kesehatan pengguna (bawaan `umum`) |
 | GET, POST | `/me/locations` | JWT | lokasi tersimpan (maks. 50) |
 | PUT, DELETE | `/me/locations/{id}` | JWT | ubah / hapus lokasi (rencana di lokasi itu ikut terhapus) |
@@ -192,6 +193,29 @@ Catatan:
 - Jam hijau di `GET /risk` dicari pukul 05.00–21.00 waktu lokal. Di rekomendasi rencana, jam hijau
   dicari di dalam rentang rencana.
 - Koordinat dibulatkan ke 2 desimal (sekitar 1 km) dan data Open-Meteo di-cache 60 menit per area.
+
+## Integrasi dengan kelompok lain
+
+Integrasi berjalan di dalam aplikasi mobile: setiap mitra punya adapter sendiri di
+`mobile/src/services/partners/` (timeout 10 detik, cache, penanganan respons non-JSON/429/5xx/530,
+pesan "Data … tidak tersedia" tanpa crash). Tidak ada layanan integrasi terpisah, dan tidak ada
+rahasia mitra di APK karena kedua API mitra tidak memakai API key.
+
+### Kesepakatan tertulis
+
+| | ParkirIn (kelompok Sebatskuy) | Dine-N-Dash (kelompok TandaiHadir) |
+|---|---|---|
+| Base URL | `https://sebatskuy.site/api` | `https://tandaihadir.stei.site/api` |
+| **Kami memakai** | `GET /public/availability?near=lat,lng&radiusKm=1` | `GET /mobility/locations`, `POST /meal-planning/recommendations` |
+| Dipakai di | Detail Rencana: "Parkir terdekat". Jika rencana mengandung jam KUNING/MERAH, disarankan zona dengan jalan kaki terpendek yang masih ada slot; jika semua HIJAU, zona dengan tarif termurah | Tab "Makan" (Makan Siang Aman): tiap warung diberi tingkat risiko perjalanan pergi-pulang dari `GET /api/risk` sesuai profil kesehatan, beserta penyebab dan saran |
+| Autentikasi | tidak perlu | tidak perlu |
+| Batas dan cache | 10 request/detik per IP; kami cache 60 detik, satu request per layar | lokasi di-cache 5 menit |
+| **Mereka memakai JamHijau** | `GET /api/risk` untuk kartu kualitas udara di Detail Zona (ISPU, UV, suhu); `GET /api/public/green-hours` juga tersedia untuk layar Info Kota | — |
+| Dicatat di README mitra | ya, README ParkirIn bagian 9 "Kesepakatan tertulis" | menunggu |
+| Kontak | Muhammad Ghiffary Alfathan, Muhammad Arkan Dhaifullah | pemilik repo `danyaSoe/dine-n-dash` |
+
+Jika ada perubahan endpoint atau kendala, kedua pihak saling mengabari lewat chat sebelum mengubah
+kontrak. Data kedua mitra adalah data contoh, dan sumbernya selalu ditampilkan di aplikasi.
 
 ## Menjalankan di laptop
 

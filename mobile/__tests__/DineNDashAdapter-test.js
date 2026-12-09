@@ -132,6 +132,26 @@ describe("DineNDashAdapter.getMealRecommendations", () => {
     expect(err.code).toBe("UNAVAILABLE");
   });
 
+  test("success false karena dependensi mereka gagal -> DEPENDENCY_ERROR", async () => {
+    const reasons = ["Warung A", "Warung B"].map((w) => `${w}: Campus Mobility Service dependency error: HTTP 404 from the configured endpoint.`);
+    const err = await getMealRecommendations(INPUT, {
+      fetchImpl: () => respond(200, { success: false, recommendations: [], unavailable_reasons: reasons }),
+    }).catch((e) => e);
+    expect(err.code).toBe("DEPENDENCY_ERROR");
+    expect(friendlyMessage(err)).toBe(
+      "Data Dine-N-Dash tidak tersedia: layanan pendukung di server mereka sedang bermasalah. Coba lagi nanti.",
+    );
+  });
+
+  test("success false karena alasan biasa tetap dikembalikan sebagai alasan", async () => {
+    const res = await getMealRecommendations(INPUT, {
+      fetchImpl: () =>
+        respond(200, { success: false, recommendations: [], unavailable_reasons: ["Warung B: does not support dine_in."] }),
+    });
+    expect(res.options).toEqual([]);
+    expect(res.reasons).toEqual(["Warung B: does not support dine_in."]);
+  });
+
   test("200 tanpa field success -> BAD_RESPONSE", async () => {
     const err = await getMealRecommendations(INPUT, { fetchImpl: () => respond(200, { recommendations: [] }) }).catch((e) => e);
     expect(err.code).toBe("BAD_RESPONSE");

@@ -36,6 +36,26 @@ describe("<MakanSiangScreen />", () => {
     expect(screen.getAllByText("Labtek V").length).toBeGreaterThan(0);
   });
 
+  test("rekomendasi gagal di sisi Dine-N-Dash: pesan jelas + Coba Lagi, bukan daftar kosong", async () => {
+    fetch.mockImplementation((url) => {
+      if (url.includes("/mobility/locations")) return json(200, LOCATIONS);
+      if (url.includes("/risk")) return json(200, { hours: [] });
+      return json(200, {
+        success: false,
+        recommendations: [],
+        unavailable_reasons: ["Warung A: Campus Mobility Service dependency error: HTTP 404 from the configured endpoint."],
+      });
+    });
+    await render(<MakanSiangScreen />);
+    await screen.findByText("Cari Warung");
+    await fireEvent.press(screen.getByText("Cari Warung"));
+    expect(
+      await screen.findByText("Data Dine-N-Dash tidak tersedia: layanan pendukung di server mereka sedang bermasalah. Coba lagi nanti."),
+    ).toBeTruthy();
+    expect(screen.getByText("Coba Lagi")).toBeTruthy();
+    expect(screen.queryByText(/Tidak ada warung yang sempat/)).toBeNull();
+  });
+
   test("validasi: jam kelas sebelum jam berangkat ditolak tanpa memanggil server", async () => {
     fetch.mockImplementation(() => json(200, LOCATIONS));
     await render(<MakanSiangScreen />);

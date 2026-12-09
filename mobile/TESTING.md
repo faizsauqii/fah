@@ -6,7 +6,7 @@ Kelompok fah · Anggota N (Syafaq Jiwa Raharjo, 18224050) · diperbarui 6 Desemb
 
 | Hal | Hasil |
 |---|---|
-| Tes otomatis (Jest) | **95 lulus dari 95**, 11 suite, ±4 detik |
+| Tes otomatis (Jest) | **98 lulus dari 98**, 11 suite, ±4 detik |
 | Kasus uji terdokumentasi | 24 (TC-01 – TC-24): 20 lulus, 4 belum dijalankan (butuh APK/HP atau server mitra) |
 | Uji langsung ke server asli | layanan inti, ParkirIn, dan Nominatim berhasil; Dine-N-Dash gagal 530 dan ditangani tanpa crash |
 | Bug ditemukan | 6, semuanya sudah diperbaiki |
@@ -84,7 +84,7 @@ Status: **Lulus** = dijalankan dan sesuai harapan. **Belum** = belum dijalankan,
 | ID | Skenario | Input / langkah | Hasil yang diharapkan | Bukti | Status |
 |---|---|---|---|---|---|
 | TC-17 | ParkirIn mati atau membalas aneh | fetch gagal; 503 HTML dari gateway; 200 berisi HTML; JSON tanpa `data`; 429 (batas 30 request/menit); tidak menjawab 10 detik | `NETWORK_ERROR`, `UNAVAILABLE`, `BAD_RESPONSE`, `BAD_RESPONSE`, `RATE_LIMITED`, `TIMEOUT`; layar menampilkan "Data ParkirIn tidak tersedia" + Coba Lagi | `ParkirInAdapter-test.js`, `NearbyParking-test.js` | Lulus |
-| TC-18 | Dine-N-Dash mati atau menolak | 530 tunnel; 422; 503; 200 tanpa `success`; bentuk lain | `UNAVAILABLE`, `INVALID_REQUEST`, `UNAVAILABLE`, `BAD_RESPONSE`; layar tidak crash | `DineNDashAdapter-test.js`, `MakanSiangScreen-test.js` | Lulus |
+| TC-18 | Dine-N-Dash mati atau menolak | 530 tunnel; 422; 503; 200 tanpa `success`; 200 `success:false` karena dependensi mereka gagal; bentuk lain | `UNAVAILABLE`, `INVALID_REQUEST`, `UNAVAILABLE`, `BAD_RESPONSE`, `DEPENDENCY_ERROR` (pesan "layanan pendukung di server mereka sedang bermasalah" + Coba Lagi); layar tidak crash | `DineNDashAdapter-test.js`, `MakanSiangScreen-test.js` | Lulus |
 | TC-19 | Data kosong dan JamHijau gagal | ParkirIn `data: []`; `/risk` gagal di layar Makan | kondisi kosong, bukan error; warung tetap tampil dengan tingkat "tidak diketahui" | `ParkirInAdapter-test.js`, `NearbyParking-test.js`, `mealSafety-test.js` | Lulus |
 
 ### 3.7 Pengingat
@@ -143,6 +143,7 @@ sebelumnya (17.36 WIB, URL lama `sebatskuy.site`) memberi hasil yang sama.
 | B-04 | 3 paket Expo tidak sesuai versi SDK 58 (`expo-doctor` gagal) | `npx expo-doctor` sebelum build | versi paket tertinggal dari SDK | `npx expo install --fix`, `expo-doctor` 20/20 (PR #12) |
 | B-05 | Tes `NearbyParking` macet sampai timeout | Jest | tiruan `useAuth` membuat fungsi `handleAuthError` baru setiap render sehingga `useApiData` memuat ulang terus | tiruan auth dibuat stabil; kode aplikasi sudah benar karena `AuthContext` memakai `useCallback` |
 | B-06 | Saat development, `JWT_SECRET` atau `INTERNAL_TOKEN` yang ditulis kosong di `.env` tidak memakai nilai bawaan dev | tes `config.test.js` core-service | operator `??` hanya menangkap `undefined`, bukan string kosong | diganti `\|\|` + tes baru (commit `83b7f0e`) |
+| B-07 | Saat rekomendasi Dine-N-Dash gagal di sisi mereka (`success:false`, semua alasan "dependency error: HTTP 404"), layar Makan menampilkan "Tidak ada warung yang sempat dikunjungi" seolah waktunya kurang | uji langsung ke server Dine-N-Dash 9 Des | adapter memperlakukan semua `success:false` sebagai hasil kosong biasa | alasan yang semuanya berupa kegagalan dependensi menjadi `PartnerError` `DEPENDENCY_ERROR`; layar menampilkan pesan kegagalan + Coba Lagi; 3 tes baru |
 
 ## 7. Temuan performa
 

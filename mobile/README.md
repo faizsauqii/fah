@@ -202,6 +202,6 @@ __tests__/                      # Jest
 npm test
 ```
 
-95 tes di 11 suite: validator, ApiService (fetch tiruan), komponen, ketiga adapter eksternal,
+98 tes di 11 suite: validator, ApiService (fetch tiruan), komponen, ketiga adapter eksternal,
 aturan gabungan, layar Makan Siang Aman, Tambah Lokasi, parkir terdekat, dan pengingat. Daftar kasus uji,
 bug, dan temuan performa ada di [TESTING.md](TESTING.md).

@@ -13,6 +13,7 @@ export function clearDineNDashCache() {
 
 const badResponse = () => new PartnerError({ partner: DINENDASH_NAME, code: "BAD_RESPONSE", status: 200 });
 const isCount = (v) => Number.isInteger(v) && v >= 0;
+const DEPENDENCY_FAILURE_RE = /dependency error|HTTP [45]\d{2}|timed? ?out/i;
 
 export async function getCampusLocations({ now = Date.now, fetchImpl } = {}) {
   if (locationsCache && now() - locationsCache.at < LOCATIONS_CACHE_MS) return locationsCache.value;
@@ -66,8 +67,10 @@ export async function getMealRecommendations(input, { fetchImpl } = {}) {
   });
   if (typeof res.success !== "boolean" || !Array.isArray(res.recommendations)) throw badResponse();
 
-  return {
-    options: res.recommendations.map(toMealOption).filter(Boolean),
-    reasons: Array.isArray(res.unavailable_reasons) ? res.unavailable_reasons.filter((r) => typeof r === "string") : [],
-  };
+  const options = res.recommendations.map(toMealOption).filter(Boolean);
+  const reasons = Array.isArray(res.unavailable_reasons) ? res.unavailable_reasons.filter((r) => typeof r === "string") : [];
+  if (!options.length && reasons.length && reasons.every((r) => DEPENDENCY_FAILURE_RE.test(r))) {
+    throw new PartnerError({ partner: DINENDASH_NAME, code: "DEPENDENCY_ERROR", status: 200 });
+  }
+  return { options, reasons };
 }

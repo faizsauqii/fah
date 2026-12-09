@@ -18,7 +18,11 @@
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      },
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ]
     },
     "plugins": [
       "expo-font",
@@ -46,6 +50,11 @@
         }
       ]
     ],
-    "description": "JamHijau: kapan aman beraktivitas di luar ruangan."
+    "description": "JamHijau: kapan aman beraktivitas di luar ruangan.",
+    "extra": {
+      "eas": {
+        "projectId": "973597b5-d579-49ce-afe8-1f8d373c1e5d"
+      }
+    }
   }
 }

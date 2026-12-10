@@ -211,7 +211,7 @@ rahasia mitra di APK karena kedua API mitra tidak memakai API key.
 | Autentikasi | tidak perlu | tidak perlu |
 | Batas dan cache | 30 request/menit per IP tanpa key (120/menit dengan `X-API-Key`); kami cache 60 detik, satu request per layar, tanpa key | lokasi di-cache 5 menit |
 | **Mereka memakai JamHijau** | `GET /api/risk` untuk kartu kualitas udara di Detail Zona (ISPU, UV, suhu); `GET /api/public/green-hours` juga tersedia untuk layar Info Kota | — |
-| Dicatat di README mitra | ya, README ParkirIn bagian 9 "Kesepakatan tertulis" (dokumentasi: `https://sebatskuy.stei.site/api/docs`) | menunggu |
+| Dicatat di README mitra | ya, README ParkirIn bagian 9 "Kesepakatan tertulis" (dokumentasi: `https://sebatskuy.stei.site/api/docs`) | ya, README Dine-N-Dash bagian "Integrasi data eksternal" menyebut JamHijau sebagai sumber data risiko opsional |
 | Kontak | Muhammad Ghiffary Alfathan, Muhammad Arkan Dhaifullah | pemilik repo `danyaSoe/dine-n-dash` |
 
 Jika ada perubahan endpoint atau kendala, kedua pihak saling mengabari lewat chat sebelum mengubah

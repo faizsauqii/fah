@@ -7,7 +7,7 @@ OpenStreetMap Nominatim untuk mencari nama tempat.
 
 | | |
 |---|---|
-| APK release | `Aplikasi_Release.apk` (lihat [Build APK](#build-apk-release)) |
+| APK release | [`Aplikasi_Release.apk` di Google Drive](https://drive.google.com/file/d/1VX2zhqhCG8lWpVx8BfMI5tcd03mM2_Eb/view?usp=sharing) (lihat [Build APK](#build-apk-release)) |
 | API layanan inti | https://fah.stei.site/api · dokumentasi https://fah.stei.site/api/docs |
 | Paket Android | `id.ac.itb.s18224050.fah`, versi 1.0.0 |
 | Laporan pengujian | [TESTING.md](TESTING.md) |
@@ -152,6 +152,15 @@ bisa dibatalkan dan ikut terhapus saat rencananya dihapus. Aplikasi meminta izin
 saat tombol ditekan pertama kali.
 
 ## Build APK release
+
+**Unduh APK:** [Aplikasi_Release.apk](https://drive.google.com/file/d/1VX2zhqhCG8lWpVx8BfMI5tcd03mM2_Eb/view?usp=sharing) (Google Drive, dapat dibuka siapa saja yang memiliki link)
+
+| | |
+|---|---|
+| Versi | 1.0.0 (versionCode 1), paket `id.ac.itb.s18224050.fah` |
+| Sumber | `main` commit `4524ea9` (termasuk PR #16), EAS Build profil `preview`, 9 Des 2026 |
+| Ukuran | 80.266.283 byte |
+| SHA-256 | `69d1c9397e9ef8a579704f33a995dfda2e65653ddf108142b376b09cb88a1b58` |
 
 Build memakai EAS Build profil `preview` (`eas.json`): APK, distribusi internal,
 `EXPO_PUBLIC_API_URL=https://fah.stei.site/api`.

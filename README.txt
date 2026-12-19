@@ -11,7 +11,7 @@ Tautan
   Layanan inti (STB): https://fah.stei.site/api      (dokumentasi: /api/docs)
   Layanan integrasi : aplikasi mobile JamHijau (APK release)
                       https://drive.google.com/file/d/1VX2zhqhCG8lWpVx8BfMI5tcd03mM2_Eb/view
-  Video YouTube     : <isi tautan video>
+  Video YouTube     : https://youtu.be/uZKvd7Y0TpY
 
 
 1. RINGKASAN

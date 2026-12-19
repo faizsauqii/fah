@@ -1,15 +1,15 @@
 # Laporan Pengujian Aplikasi Mobile JamHijau
 
-Kelompok fah · Anggota N (Syafaq Jiwa Raharjo, 18224050) · diperbarui 6 Desember 2026
+Kelompok fah · Anggota N (Syafaq Jiwa Raharjo, 18224050) · diperbarui 19 Desember 2026
 
 ## 1. Ringkasan
 
 | Hal | Hasil |
 |---|---|
 | Tes otomatis (Jest) | **98 lulus dari 98**, 11 suite, ±4 detik |
-| Kasus uji terdokumentasi | 24 (TC-01 – TC-24): 20 lulus, 4 belum dijalankan (butuh APK/HP atau server mitra) |
-| Uji langsung ke server asli | layanan inti, ParkirIn, dan Nominatim berhasil; Dine-N-Dash gagal 530 dan ditangani tanpa crash |
-| Bug ditemukan | 6, semuanya sudah diperbaiki |
+| Kasus uji terdokumentasi | 24 (TC-01 – TC-24): 23 lulus, 1 sebagian (TC-24, menunggu perbaikan di server Dine-N-Dash) |
+| Uji langsung ke server asli | layanan inti, ParkirIn, dan Nominatim berhasil; rekomendasi Dine-N-Dash hilang-timbul (530, lalu kesalahan dependensi) dan ditangani tanpa crash |
+| Bug ditemukan | 7, semuanya sudah diperbaiki |
 | Temuan performa | request `/risk` pertama di koordinat baru 2–20× lebih lambat daripada request berikutnya |
 
 ```bash
@@ -36,7 +36,8 @@ Uji langsung ke server asli dicatat terpisah di bagian 5.
 
 ## 3. Kasus uji
 
-Status: **Lulus** = dijalankan dan sesuai harapan. **Belum** = belum dijalankan, alasannya ditulis.
+Status: **Lulus** = dijalankan dan sesuai harapan. **Sebagian** = dijalankan, tetapi belum semua hasil yang
+diharapkan terbukti; alasannya ditulis.
 
 ### 3.1 Fungsional dan validasi form
 
@@ -95,12 +96,14 @@ Status: **Lulus** = dijalankan dan sesuai harapan. **Belum** = belum dijalankan,
 
 ### 3.8 Uji manual di perangkat
 
+Perangkat: OPPO Reno11 5G (ColorOS 16, Android 16), APK build 9 Des 2026 dari `main` (`4524ea9`).
+
 | ID | Skenario | Langkah | Hasil yang diharapkan | Status |
 |---|---|---|---|---|
-| TC-21 | Instalasi APK release | pasang `Aplikasi_Release.apk` di HP Android, buka, masuk dengan akun demo | ikon dan splash JamHijau tampil, data dari `https://fah.stei.site/api` | Belum: APK belum di-build |
-| TC-22 | Notifikasi pengingat | di APK, Detail Rencana → Ingatkan Saya untuk rencana dalam waktu dekat | notifikasi muncul di waktu yang dijadwalkan; Batalkan Pengingat menghapusnya | Belum: menunggu APK |
-| TC-23 | Parkir terdekat end-to-end | rencana di lokasi sekitar ITB → Detail Rencana | 4 zona ParkirIn asli dan satu zona disarankan | Belum di HP; adapter sudah diuji ke server asli (bagian 5) |
-| TC-24 | Makan Siang Aman end-to-end | tab Makan dengan Dine-N-Dash online | warung asli bertingkat risiko | Belum: server Dine-N-Dash 530 sejak 6 Des pagi |
+| TC-21 | Instalasi APK release | pasang `Aplikasi_Release.apk` di HP Android, buka, masuk dengan akun demo | ikon dan splash JamHijau tampil, data dari `https://fah.stei.site/api` | Lulus (9 Des): APK terpasang, ikon tampil, masuk dengan akun demo, data dari server asli |
+| TC-22 | Notifikasi pengingat | di APK, Detail Rencana → Ingatkan Saya untuk rencana dalam waktu dekat | notifikasi muncul di waktu yang dijadwalkan; Batalkan Pengingat menghapusnya | Lulus (10 Des): notifikasi muncul di HP. Tombol Batalkan Pengingat belum dicoba di HP; pembatalan pengingat lama saat diganti diuji di TC-20 |
+| TC-23 | Parkir terdekat end-to-end | rencana di lokasi sekitar ITB → Detail Rencana | 4 zona ParkirIn asli dan satu zona disarankan | Lulus (9 Des): 3 zona ParkirIn tampil dalam radius 1 km dari lokasi rencana, Jl. Ir. H. Juanda "Disarankan" karena rencana memuat jam KUNING; 4 zona terbukti lewat adapter untuk titik ITB Ganesha (bagian 5) |
+| TC-24 | Makan Siang Aman end-to-end | tab Makan dengan Dine-N-Dash online | warung asli bertingkat risiko | Sebagian: rekomendasi sempat berhasil saat diuji langsung (9 Des 17.32), tetapi gagal karena dependensi mereka saat diuji dari HP. Aplikasi menampilkan pesan `DEPENDENCY_ERROR` + Coba Lagi tanpa crash |
 
 ## 4. Kondisi Loading / Success / Empty / Error
 
@@ -132,6 +135,15 @@ Dijalankan 6 Des 2026 pukul 23.11 WIB dari laptop, memakai adapter dan ApiServic
 Kegagalan Dine-N-Dash terdeteksi dalam ±0,2 detik dan menghasilkan pesan yang sama dengan
 yang tampil di layar, jadi pengguna tidak menunggu sampai batas timeout 10 detik. Pemeriksaan
 sebelumnya (17.36 WIB, URL lama `sebatskuy.site`) memberi hasil yang sama.
+
+Pemeriksaan lanjutan Dine-N-Dash:
+
+| Waktu (WIB) | EXT-02 `GET /mobility/locations` | EXT-03 `POST /meal-planning/recommendations` |
+|---|---|---|
+| 9 Des 13.10 | 200, 79 gedung ITB | 200 `success:false`, kesalahan dependensi (HTTP 404 dari Campus Mobility Service) |
+| 9 Des 17.32 | – | 200 `success:true`, daftar warung beserta waktu jalan dan tunggu |
+| 9 Des 17.49 dan malam | – | kembali `success:false` dengan kesalahan dependensi yang sama |
+| 19 Des 20.23 | 200 | `success:false` dengan kesalahan dependensi yang sama, untuk makan di tempat maupun bungkus |
 
 ## 6. Daftar bug
 
@@ -173,5 +185,6 @@ Dampak dan penanganan di aplikasi:
 
 - Semua kondisi kegagalan yang disebut di kontrak integrasi dan kebijakan Nominatim (mitra mati, timeout, HTML, 429, 422, 5xx, data kosong, bentuk respons lain) punya tes otomatis dan lulus.
 - Uji ke server asli membuktikan adapter ParkirIn dan Nominatim cocok dengan respons mereka yang sebenarnya, dan kegagalan Dine-N-Dash ditangani tanpa crash.
-- Belum teruji: instalasi APK, notifikasi di perangkat asli, parkir end-to-end di HP, dan alur Dine-N-Dash dengan data asli (TC-21 – TC-24). Tabel ini diperbarui setelah APK di-build dan Dine-N-Dash online.
+- Instalasi APK, notifikasi pengingat, dan parkir terdekat sudah terbukti di HP (TC-21 – TC-23).
+- Belum terbukti: alur Makan Siang Aman dengan data asli Dine-N-Dash di aplikasi (TC-24), karena layanan rekomendasi mereka masih gagal per 19 Des 2026.
 - Keterbatasan: tes Jest memakai `fetch` tiruan, jadi perubahan format API mitra hanya tertangkap lewat uji langsung atau saat aplikasi dipakai. Adapter menangani perubahan itu sebagai `BAD_RESPONSE`, bukan crash.

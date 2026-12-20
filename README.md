@@ -16,6 +16,8 @@ yang paling panjang.
 | Spesifikasi OpenAPI 3.0.3 | https://fah.stei.site/api/openapi.yaml (sumber: [`core-service/openapi.yaml`](core-service/openapi.yaml)) |
 | Autentikasi | `Authorization: Bearer <JWT>` untuk pengguna, `X-API-Key` untuk kelompok lain |
 | Aplikasi mobile | [`mobile/`](mobile/README.md) (React Native, Expo SDK 58) |
+| APK rilis (Android) | https://drive.google.com/file/d/1VX2zhqhCG8lWpVx8BfMI5tcd03mM2_Eb/view |
+| Video demonstrasi | https://youtu.be/uZKvd7Y0TpY |
 
 ## Arsitektur
 
@@ -214,6 +216,10 @@ rahasia mitra di APK karena kedua API mitra tidak memakai API key.
 | Dicatat di README mitra | ya, README ParkirIn bagian 9 "Kesepakatan tertulis" (dokumentasi: `https://sebatskuy.stei.site/api/docs`) | ya, README Dine-N-Dash bagian "Fitur" menyebut informasi area dari JamHijau sebagai informasi pendukung |
 | Kontak | Muhammad Ghiffary Alfathan, Muhammad Arkan Dhaifullah | pemilik repo `danyaSoe/dine-n-dash` |
 
+Status per 19 Des 2026: `GET /mobility/locations` Dine-N-Dash berjalan, tetapi
+`POST /meal-planning/recommendations` masih gagal di server mereka (`dependency error: HTTP 404`).
+Aplikasi menampilkan pesan "Data Dine-N-Dash tidak tersedia" dan fitur lain tetap berjalan.
+
 Jika ada perubahan endpoint atau kendala, kedua pihak saling mengabari lewat chat sebelum mengubah
 kontrak. Data kedua mitra adalah data contoh, dan sumbernya selalu ditampilkan di aplikasi.
 
@@ -273,7 +279,7 @@ docker-compose.yml   gateway, auth-service, core-service, tunnel
 
 ## Anggota
 
-| Nama | NIM | Peran |
-|---|---|---|
-| Syafaq Jiwa Raharjo | 18224050 | core-service, kontrak API dan dokumentasi, aplikasi mobile |
-| Faiz Muhammad Sauqi | 18224086 | STB, Cloudflare Tunnel, gateway, auth-service, docker-compose, deploy |
+| Nama | NIM | Peran | Tanggung jawab |
+|---|---|---|---|
+| Faiz Muhammad Sauqi | 18224086 | A, Backend & Bisnis | STB, Cloudflare Tunnel, gateway, auth-service, docker-compose, deploy |
+| Syafaq Jiwa Raharjo | 18224050 | B, Mobile Developer | core-service, kontrak API dan dokumentasi, aplikasi mobile |

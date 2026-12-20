@@ -93,8 +93,8 @@ Dine-N-Dash (TandaiHadir)
                      buffer_minutes, meal_mode, meal_duration_minutes
   Auth       : tidak perlu
   Kesepakatan: README JamHijau bagian "Integrasi dengan kelompok lain";
-               README Dine-N-Dash menyebut JamHijau sebagai sumber data risiko
-               opsional.
+               README Dine-N-Dash bagian "Fitur" menyebut informasi area dari
+               JamHijau sebagai informasi pendukung.
 
 OpenStreetMap Nominatim (API publik)
   GET https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=id&q=
@@ -115,8 +115,10 @@ OpenStreetMap Nominatim (API publik)
     Error tidak di-cache.
   - Sumber data mitra selalu ditampilkan di layar.
   - Teruji otomatis (Jest, mobile/__tests__/*Adapter-test.js) dan pada kejadian
-    nyata: server Dine-N-Dash sempat 530 dan dependency error pada 9-10 Des
-    2026; aplikasi tidak crash dan menampilkan pesan yang jelas.
+    nyata: server Dine-N-Dash sempat 530 pada 9 Des 2026, dan rekomendasi
+    warungnya masih gagal ("dependency error: HTTP 404" di server mereka) sampai
+    uji terakhir 19 Des 2026, sedangkan daftar lokasinya berjalan. Aplikasi
+    tidak crash dan menampilkan pesan yang jelas (TC-24 "Sebagian").
 
 
 6. CARA MEMAKAI
@@ -149,4 +151,5 @@ Kelompok lain yang ingin memakai API JamHijau: lihat README.md bagian
 --------
   - Laporan akhir: BAB IV (integrasi) dan BAB VI (TC-08 s.d. TC-19, TC-23,
     TC-24, TC-34, TC-35).
-  - Tes otomatis: cd mobile && npm test (98 tes lulus, 10 Des 2026).
+  - Tes otomatis: 218 tes lulus per 19 Des 2026 (mobile 98, core-service 104,
+    auth-service 16). Jalankan dengan npm test di folder masing-masing.
